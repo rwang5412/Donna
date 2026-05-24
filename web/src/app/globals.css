@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f4f5;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --surface-muted: #fafafa;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #27272a;
+  --status-clear: #047857;
+  --status-clear-bg: #ecfdf5;
+  --status-clear-border: #a7f3d0;
+  --status-review: #b45309;
+  --status-review-bg: #fffbeb;
+  --status-review-border: #fcd34d;
+  --status-blocked: #b91c1c;
+  --status-blocked-bg: #fef2f2;
+  --status-blocked-border: #fecaca;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-status-clear: var(--status-clear);
+  --color-status-review: var(--status-review);
+  --color-status-blocked: var(--status-blocked);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+  --radius-sm: 0.25rem;
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(244, 244, 245, 0.95)),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(228, 228, 231, 0.35) 79px,
+      rgba(228, 228, 231, 0.35) 80px
+    );
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+  padding: 0.75rem 1.25rem;
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.status-clear {
+  border-color: var(--status-clear-border);
+  background-color: var(--status-clear-bg);
+  color: var(--status-clear);
+}
+
+.status-review {
+  border-color: var(--status-review-border);
+  background-color: var(--status-review-bg);
+  color: var(--status-review);
+}
+
+.status-blocked {
+  border-color: var(--status-blocked-border);
+  background-color: var(--status-blocked-bg);
+  color: var(--status-blocked);
+}
+
+.accent-clear {
+  background-color: var(--status-clear);
+}
+
+.accent-review {
+  background-color: var(--status-review);
+}
+
+.accent-blocked {
+  background-color: var(--status-blocked);
+}
+
+table {
+  border-collapse: collapse;
+}
+
+:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #e4e4e7;
+  color: #18181b;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(24, 24, 27, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(24, 24, 27, 0.08);
+  }
+}
+
+@keyframes check-draw {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+.animate-stagger-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+.animate-typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-in-out infinite;
+}
+
+.animate-check-draw {
+  animation: check-draw 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-stagger-in,
+  .animate-typing-dot,
+  .animate-pulse-ring,
+  .animate-check-draw {
+    animation: none;
+  }
+}
