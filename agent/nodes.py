@@ -20,6 +20,8 @@ from agent.prompts import (
     CLAIM_TYPES,
     EXTRACT_SYSTEM,
     EXTRACT_USER_TEMPLATE,
+    FOLLOWUP_SYSTEM,
+    FOLLOWUP_USER_TEMPLATE,
     RATIONALE_SYSTEM,
     RATIONALE_USER_TEMPLATE,
 )
@@ -27,6 +29,9 @@ from agent.state import CaseState
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 MATTER_STORE_PATH = DATA_DIR / "matter_store.json"
+
+MAX_FOLLOWUP_ROUNDS = 2
+DISCOVERY_RULE_CLAIMS = {"misdiagnosis", "surgical_error", "pharmaceutical_injury"}
 
 
 # ── Schemas the LLM nodes emit ────────────────────────────────────────────
@@ -77,6 +82,12 @@ class ExtractedFacts(BaseModel):
     )
 
 
+class FollowupQuestions(BaseModel):
+    questions: list[str] = Field(
+        description="1–3 short, specific questions grounded in what the caller already said. Empty only if you truly cannot phrase anything useful.",
+    )
+
+
 class RationaleAndRisks(BaseModel):
     rationale: str = Field(description="2-4 sentence rationale supporting the deterministic label.")
     risks: list[str] = Field(
@@ -107,6 +118,83 @@ def extract_facts(state: CaseState) -> dict:
         "claimed_amount": facts.claimed_amount,
         "liability_strength": facts.liability_strength,
         "fact_summary": facts.fact_summary,
+    }
+
+
+def critical_gaps(state: CaseState) -> list[str]:
+    """Fields whose absence will either halt screening (SOL math) or
+    materially weaken it (conflicts check, EV cohort match). Routing
+    decision; not an LLM judgement."""
+    gaps: list[str] = []
+    if not state.claim_type:
+        gaps.append("claim_type")
+    if not state.jurisdiction:
+        gaps.append("jurisdiction")
+    if not state.incident_date:
+        gaps.append("incident_date")
+    if state.claim_type in DISCOVERY_RULE_CLAIMS and not state.discovery_date:
+        gaps.append("discovery_date")
+    if not state.adverse_parties:
+        gaps.append("adverse_parties")
+    return gaps
+
+
+def followup(state: CaseState) -> dict:
+    """Ask the caller targeted clarifying questions, then loop back to
+    extract_facts with the augmented transcript. Pauses via interrupt();
+    resume payload must be {'answers': [...]} aligned by index with the
+    questions in the interrupt payload."""
+    gaps = critical_gaps(state)
+    questions = structured_call(
+        system=FOLLOWUP_SYSTEM,
+        user=FOLLOWUP_USER_TEMPLATE.format(
+            transcript=state.transcript,
+            fact_summary=state.fact_summary or "(no summary yet)",
+            claim_type=state.claim_type or "—",
+            jurisdiction=state.jurisdiction or "—",
+            incident_date=state.incident_date or "—",
+            discovery_date=state.discovery_date or "—",
+            parties=", ".join(state.parties or []) or "—",
+            adverse_parties=", ".join(state.adverse_parties or []) or "—",
+            critical_gaps=", ".join(gaps) or "none",
+            round=state.followup_round + 1,
+            max_rounds=MAX_FOLLOWUP_ROUNDS,
+        ),
+        schema_cls=FollowupQuestions,
+        max_tokens=400,
+    )
+    if not questions.questions:
+        # Nothing to ask → bail out of the loop and let routing send us on.
+        return {"followup_round": state.followup_round + 1, "followup_questions": []}
+
+    payload = {
+        "kind": "followup",
+        "round": state.followup_round + 1,
+        "max_rounds": MAX_FOLLOWUP_ROUNDS,
+        "questions": questions.questions,
+        "critical_gaps": gaps,
+    }
+    decision = interrupt(payload)
+    if not isinstance(decision, dict) or "answers" not in decision:
+        raise ValueError(
+            "followup must be resumed with {'answers': [str, ...]} aligned with the questions."
+        )
+    answers = decision["answers"] or []
+
+    qa_lines = []
+    for i, q in enumerate(questions.questions):
+        a = answers[i] if i < len(answers) else ""
+        qa_lines.append(f"Screener (followup): {q}")
+        qa_lines.append(f"Caller: {a.strip() if a else '(no answer)'}")
+    augmented = (
+        state.transcript
+        + f"\n\n--- Followup round {state.followup_round + 1} ---\n"
+        + "\n".join(qa_lines)
+    )
+    return {
+        "transcript": augmented,
+        "followup_round": state.followup_round + 1,
+        "followup_questions": questions.questions,
     }
 
 
@@ -259,6 +347,7 @@ def halt_summary(state: CaseState) -> dict:
 def human_review(state: CaseState) -> dict:
     """Pause the graph for human approval/override."""
     payload = {
+        "kind": "human_review",
         "recommendation": state.recommendation,
         "expected_value": state.expected_value,
         "ev_breakdown": state.ev_breakdown,

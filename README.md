@@ -1,4 +1,4 @@
-# Intake Screening Pipeline
+# Donna
 
 Automates everything a law-firm intake screener does *up to* the accept/reject
 decision, then presents one structured recommendation for a human to approve or

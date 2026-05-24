@@ -63,6 +63,52 @@ EXTRACT_USER_TEMPLATE = """Transcript:
 Extract the structured intake facts."""
 
 
+FOLLOWUP_SYSTEM = """You are an intake screener for a US plaintiffs' law firm.
+The first extraction pass on the call transcript left load-bearing facts
+either missing or too thin to triage. Your job is to write the followup
+questions a screener would actually ask — short, specific, grounded in
+what the caller already said.
+
+Hard rules:
+  - One short question per item. No multi-clause questions, no "and also".
+  - Reference what the caller actually said. "You mentioned a delivery
+    truck — do you know the driver's employer?" beats "Who is the
+    adverse party?".
+  - For dates, ask for the specific calendar date (month/day/year). For
+    discovery-rule claims (misdiagnosis, surgical_error, pharmaceutical_injury),
+    ask when the caller first realized something was wrong, separately
+    from the underlying event.
+  - For jurisdiction, ask the US state where the incident happened.
+  - For adverse parties, ask for the named driver, business, hospital,
+    employer, or manufacturer — whichever fits the facts.
+  - Cover only the gaps listed in `critical_gaps`. Do NOT re-ask anything
+   already in the transcript.
+  - Cap: 3 questions. Fewer is better. If the gaps are all covered by one
+    well-phrased question, ask one.
+  - No legal advice. No invented facts.
+"""
+
+FOLLOWUP_USER_TEMPLATE = """Round {round} of {max_rounds}.
+
+Transcript so far:
+\"\"\"
+{transcript}
+\"\"\"
+
+What we extracted so far:
+  Fact summary: {fact_summary}
+  Claim type: {claim_type}
+  Jurisdiction: {jurisdiction}
+  Incident date: {incident_date}
+  Discovery date: {discovery_date}
+  Claimant parties: {parties}
+  Adverse parties: {adverse_parties}
+
+Critical gaps still blocking screening: {critical_gaps}
+
+Write the followup questions now."""
+
+
 RATIONALE_SYSTEM = """You are an intake-screening analyst at a US plaintiffs'
 law firm. You write the short rationale a senior attorney will read before
 approving or overriding a recommendation.

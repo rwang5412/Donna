@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donna</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          surface: "#f7f9fb",
+          "surface-low": "#f2f4f6",
+          "surface-lowest": "#ffffff",
+          "surface-high": "#e6e8ea",
+          ink: "#191c1e",
+          "ink-muted": "#45464d",
+          outline: "#c6c6cd",
+          primary: "#000000",
+          "on-primary": "#ffffff",
+          ok: "#0e7a3a",
+          "ok-bg": "#dcfce7",
+          warn: "#92400e",
+          "warn-bg": "#fef3c7",
+          err: "#ba1a1a",
+          "err-bg": "#ffdad6",
+        },
+        fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'opsz' 24; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+</style>
+</head>
+<body class="bg-surface text-ink text-[14px]">
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-56 bg-surface-low border-r border-outline flex flex-col">
+  <div class="px-6 py-6">
+    <h1 class="text-[22px] font-bold tracking-tight">Donna</h1>
+    <p class="text-[11px] text-ink-muted">Intake triage</p>
+  </div>
+  <nav class="flex-1 px-2 space-y-1">
+    <a href="#intake" data-nav="intake"
+       class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-ink-muted hover:bg-surface-high">
+      <span class="material-symbols-outlined text-[20px]">add_circle</span>
+      <span class="text-[13px] font-semibold">Intake</span>
+    </a>
+    <a href="#dashboard" data-nav="dashboard"
+       class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-ink-muted hover:bg-surface-high">
+      <span class="material-symbols-outlined text-[20px]">dashboard</span>
+      <span class="text-[13px] font-semibold">Dashboard</span>
+    </a>
+  </nav>
+  <div class="px-4 pb-4 text-[11px] text-ink-muted">
+    <span id="apiStatusDot" class="inline-block h-2 w-2 rounded-full bg-ok align-middle"></span>
+    <span id="apiStatusText" class="align-middle ml-1">connected</span>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="ml-56 min-h-screen">
+
+  <!-- ───── View: Intake ───── -->
+  <section id="view-intake" class="px-10 py-10 max-w-5xl">
+    <h2 class="text-[28px] font-bold tracking-tight">Screen an intake</h2>
+    <p class="text-ink-muted mt-1">Paste a call transcript or run the guided chatbot.</p>
+
+    <!-- Tabs -->
+    <div class="mt-6 inline-flex bg-surface-low border border-outline rounded-lg p-1">
+      <button id="tab-btn-transcript" class="tab-btn px-5 py-1.5 rounded-md text-[13px] font-semibold bg-surface-lowest shadow-sm">Transcript</button>
+      <button id="tab-btn-chat" class="tab-btn px-5 py-1.5 rounded-md text-[13px] font-semibold text-ink-muted">Chatbot</button>
+    </div>
+
+    <!-- Transcript tab -->
+    <div id="tab-transcript" class="mt-6">
+      <div id="dropZone" class="border-2 border-dashed border-outline rounded-xl p-10 text-center cursor-pointer hover:border-primary/40 transition">
+        <span class="material-symbols-outlined text-[28px] text-ink-muted">upload_file</span>
+        <p class="mt-2 text-[13px]">Drop a <code>.txt</code> here or
+          <label for="fileInput" class="text-primary font-semibold underline cursor-pointer">browse</label>.
+        </p>
+        <input type="file" id="fileInput" accept=".txt,.text" class="hidden"/>
+      </div>
+      <details class="mt-4">
+        <summary class="cursor-pointer text-[12px] text-ink-muted">or paste a transcript</summary>
+        <textarea id="pasteText" rows="8"
+          class="mt-2 w-full border border-outline rounded-lg p-3 font-mono text-[12px] focus:ring-1 focus:ring-primary outline-none bg-surface-lowest"
+          placeholder="Caller: …"></textarea>
+        <button id="pasteSubmit" class="mt-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-[13px] font-semibold">Screen transcript</button>
+      </details>
+      <p id="intakeStatus" class="mt-4 text-[12px] text-ink-muted"></p>
+    </div>
+
+    <!-- Chat tab -->
+    <div id="tab-chat" class="mt-6 hidden">
+      <div class="bg-surface-lowest border border-outline rounded-xl h-[560px] flex flex-col">
+        <div class="px-5 py-3 border-b border-outline flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+            <span class="text-[13px] font-semibold">Guided intake</span>
+          </div>
+          <button id="chatResetBtn" title="Reset" class="text-ink-muted hover:text-ink">
+            <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+          </button>
+        </div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+        <div id="chatReadyBar" class="hidden border-t border-outline bg-ok-bg/40 px-5 py-2 flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-ok">Enough info gathered.</span>
+          <button id="chatScreenBtn" class="px-4 py-1.5 bg-primary text-on-primary rounded-md text-[12px] font-semibold">Screen case</button>
+        </div>
+        <div class="p-4 border-t border-outline">
+          <div class="relative">
+            <input id="chatInput" type="text"
+              class="w-full border border-outline rounded-lg py-2.5 px-3 pr-10 text-[13px] focus:ring-1 focus:ring-primary outline-none bg-surface"
+              placeholder="Type a message…"/>
+            <button id="chatSendBtn" class="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 bg-primary text-on-primary rounded flex items-center justify-center disabled:opacity-50">
+              <span class="material-symbols-outlined text-[16px]">send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result card (rendered dynamically) -->
+    <div id="resultCard" class="mt-6 hidden"></div>
+  </section>
+
+  <!-- ───── View: Dashboard ───── -->
+  <section id="view-dashboard" class="px-10 py-10 max-w-7xl hidden">
+    <div class="flex items-end justify-between">
+      <div>
+        <h2 class="text-[28px] font-bold tracking-tight">Dashboard</h2>
+        <p class="text-ink-muted mt-1" id="dashSub">Loading…</p>
+      </div>
+      <button onclick="loadDashboard()" class="px-3 py-1.5 border border-outline rounded-lg text-[12px] font-semibold flex items-center gap-1 hover:bg-surface-high">
+        <span class="material-symbols-outlined text-[16px]">refresh</span> Refresh
+      </button>
+    </div>
+
+    <!-- KPIs -->
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="bg-surface-lowest border border-outline rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wide text-ink-muted">Matters in store</p>
+        <p class="mt-1 text-[28px] font-bold" id="kpiTotal">—</p>
+      </div>
+      <div class="bg-surface-lowest border border-outline rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wide text-ink-muted">Accepted</p>
+        <p class="mt-1 text-[28px] font-bold" id="kpiAccepted">—</p>
+      </div>
+      <div class="bg-surface-lowest border border-outline rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wide text-ink-muted">With realized outcomes</p>
+        <p class="mt-1 text-[28px] font-bold" id="kpiWithOutcome">—</p>
+      </div>
+      <div class="bg-surface-lowest border border-outline rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wide text-ink-muted">Mean prediction error</p>
+        <p class="mt-1 text-[28px] font-bold" id="kpiMeanErr">—</p>
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Cohort table -->
+      <div class="lg:col-span-2 bg-surface-lowest border border-outline rounded-xl overflow-hidden">
+        <div class="px-5 py-3 border-b border-outline flex items-center justify-between">
+          <h3 class="text-[14px] font-semibold">Loss-flagged cohorts</h3>
+          <span class="text-[11px] text-ink-muted" id="lossCount">—</span>
+        </div>
+        <div class="overflow-x-auto max-h-[520px]">
+          <table class="w-full text-left text-[12px]">
+            <thead class="bg-surface-low border-b border-outline sticky top-0">
+              <tr class="text-ink-muted">
+                <th class="px-4 py-2 font-semibold">Claim</th>
+                <th class="px-4 py-2 font-semibold">Jurisdiction</th>
+                <th class="px-4 py-2 font-semibold text-right">n / realized</th>
+                <th class="px-4 py-2 font-semibold text-right">Win %</th>
+                <th class="px-4 py-2 font-semibold text-right">Profit %</th>
+                <th class="px-4 py-2 font-semibold text-right">Predicted</th>
+                <th class="px-4 py-2 font-semibold text-right">Realized</th>
+              </tr>
+            </thead>
+            <tbody id="cohortBody" class="divide-y divide-outline">
+              <tr><td colspan="7" class="px-4 py-8 text-center text-ink-muted">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Overrides -->
+      <div class="bg-surface-lowest border border-outline rounded-xl">
+        <div class="px-5 py-3 border-b border-outline">
+          <h3 class="text-[14px] font-semibold">Recent overrides</h3>
+          <p class="text-[11px] text-ink-muted mt-0.5">System recommendation differed from human</p>
+        </div>
+        <div id="overrideList" class="p-3 space-y-1 max-h-[520px] overflow-y-auto">
+          <p class="text-[12px] text-ink-muted p-3">Loading…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const API = window.location.origin;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmt$ = (n) => n == null ? "—" : `$${Math.round(n).toLocaleString()}`;
+
+// ── Hash routing ────────────────────────────────────────────────────────────
+const VIEWS = ["intake", "dashboard"];
+function route() {
+  const v = (location.hash || "#intake").slice(1);
+  const target = VIEWS.includes(v) ? v : "intake";
+  VIEWS.forEach(name => $(`view-${name}`).classList.toggle("hidden", name !== target));
+  document.querySelectorAll(".nav-link").forEach(a => {
+    const active = a.dataset.nav === target;
+    a.classList.toggle("bg-surface-high", active);
+    a.classList.toggle("text-ink", active);
+    a.classList.toggle("text-ink-muted", !active);
+  });
+  if (target === "dashboard") loadDashboard();
+}
+window.addEventListener("hashchange", route);
+
+// ── Healthcheck (status dot) ────────────────────────────────────────────────
+fetch(`${API}/healthz`).then(r => r.ok || Promise.reject(r))
+  .catch(() => {
+    $("apiStatusDot").classList.replace("bg-ok", "bg-err");
+    $("apiStatusText").textContent = "API unreachable";
+  });
+
+// ── Intake: tabs ────────────────────────────────────────────────────────────
+function switchTab(name) {
+  const isTranscript = name === "transcript";
+  $("tab-transcript").classList.toggle("hidden", !isTranscript);
+  $("tab-chat").classList.toggle("hidden", isTranscript);
+  $("tab-btn-transcript").classList.toggle("bg-surface-lowest", isTranscript);
+  $("tab-btn-transcript").classList.toggle("shadow-sm", isTranscript);
+  $("tab-btn-transcript").classList.toggle("text-ink-muted", !isTranscript);
+  $("tab-btn-chat").classList.toggle("bg-surface-lowest", !isTranscript);
+  $("tab-btn-chat").classList.toggle("shadow-sm", !isTranscript);
+  $("tab-btn-chat").classList.toggle("text-ink-muted", isTranscript);
+  if (!isTranscript) bootChat();
+}
+$("tab-btn-transcript").addEventListener("click", () => switchTab("transcript"));
+$("tab-btn-chat").addEventListener("click", () => switchTab("chat"));
+
+// ── Intake: transcript upload ──────────────────────────────────────────────
+let currentThread = null;
+$("fileInput").addEventListener("change", e => {
+  const f = e.target.files[0]; if (f) readAndScreen(f);
+});
+const dz = $("dropZone");
+dz.addEventListener("click", () => $("fileInput").click());
+["dragover","dragenter"].forEach(ev => dz.addEventListener(ev, e => {
+  e.preventDefault(); dz.classList.add("border-primary");
+}));
+["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => {
+  e.preventDefault(); dz.classList.remove("border-primary");
+}));
+dz.addEventListener("drop", e => {
+  const f = e.dataTransfer.files[0]; if (f) readAndScreen(f);
+});
+function readAndScreen(file) {
+  const r = new FileReader();
+  r.onload = e => screen(e.target.result);
+  r.readAsText(file);
+}
+$("pasteSubmit").addEventListener("click", () => {
+  const t = $("pasteText").value.trim();
+  if (t.length < 20) { setStatus("paste at least 20 characters"); return; }
+  screen(t);
+});
+
+function setStatus(msg, cls) {
+  $("intakeStatus").textContent = msg;
+  $("intakeStatus").className = "mt-4 text-[12px] " + (cls || "text-ink-muted");
+}
+
+async function screen(transcript) {
+  setStatus("Screening…");
+  $("resultCard").classList.add("hidden");
+  try {
+    const r = await fetch(`${API}/intake`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({transcript}),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.statusText);
+    currentThread = data.thread_id;
+    setStatus(`Done · thread ${data.thread_id.slice(0,8)}`);
+    renderResult(data.payload || {});
+  } catch (e) {
+    setStatus(`Error: ${e.message}`, "text-err");
+  }
+}
+
+function renderResult(p) {
+  const rec = p.recommendation || "—";
+  const badge = ({
+    take:   "bg-ok-bg text-ok",
+    pass:   "bg-err-bg text-err",
+    review: "bg-warn-bg text-warn",
+  }[rec] || "bg-surface-high text-ink-muted");
+  const ev = p.expected_value != null ? fmt$(p.expected_value) : "—";
+  const bd = p.ev_breakdown || {};
+  const risks = (p.risks || []).map(r =>
+    `<li class="flex gap-2"><span class="material-symbols-outlined text-err text-[16px] mt-0.5">warning</span><span>${esc(r)}</span></li>`).join("");
+  const halt = p.terminal_reason
+    ? `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-err-bg text-err">HALT · ${esc(p.terminal_reason)}</span>` : "";
+  const conflict = p.conflict_match
+    ? `<p class="text-[12px] mt-2"><b>Conflict:</b> ${esc(p.conflict_match)}</p>` : "";
+
+  $("resultCard").classList.remove("hidden");
+  $("resultCard").innerHTML = `
+    <div class="bg-surface-lowest border border-outline rounded-xl p-6">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-semibold">Recommendation</h3>
+        <span class="px-3 py-1 rounded-full text-[12px] font-bold uppercase ${badge}">${esc(rec)}</span>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-4 text-[13px]">
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-ink-muted">Expected value</p>
+          <p class="text-[18px] font-bold">${ev}</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-ink-muted">SOL</p>
+          <p class="text-[18px] font-bold">${esc(p.sol_status || "—")}</p>
+          <p class="text-[11px] text-ink-muted">${p.sol_deadline ? esc(p.sol_deadline) + " · " + p.sol_days_remaining + "d" : ""}</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-ink-muted">Comparables</p>
+          <p class="text-[18px] font-bold">${bd.n_comparables ?? "—"}</p>
+          <p class="text-[11px] text-ink-muted">${bd.n_comparables ? `P(win) ${Math.round(bd.p_win*100)}% · cont ${Math.round(bd.contingency_rate*100)}%` : ""}</p>
+        </div>
+      </div>
+      ${halt ? `<div class="mt-3">${halt}</div>` : ""}
+      ${conflict}
+      ${p.rationale ? `<p class="mt-3 text-[13px]"><b>Rationale.</b> ${esc(p.rationale)}</p>` : ""}
+      ${risks ? `<div class="mt-3"><p class="text-[11px] uppercase tracking-wide text-ink-muted mb-2">Risks</p><ul class="space-y-1 text-[13px]">${risks}</ul></div>` : ""}
+      <div class="mt-5 pt-4 border-t border-outline flex items-center justify-between">
+        <p class="text-[12px] text-ink-muted">Reviewer decision (persists this matter):</p>
+        <div class="flex gap-2">
+          <button onclick="decide('take')" class="px-4 py-1.5 rounded-md bg-ok-bg text-ok text-[12px] font-semibold">Take</button>
+          <button onclick="decide('pass')" class="px-4 py-1.5 rounded-md bg-err-bg text-err text-[12px] font-semibold">Pass</button>
+        </div>
+      </div>
+      <p id="decisionOutcome" class="mt-2 text-[12px]"></p>
+    </div>`;
+}
+
+window.decide = async (d) => {
+  if (!currentThread) return;
+  const r = await fetch(`${API}/intake/${currentThread}/decision`, {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({human_decision: d, reviewer: "ui"}),
+  });
+  const data = await r.json();
+  if (!r.ok) { $("decisionOutcome").innerHTML = `<span class="text-err">${esc(data.detail || r.statusText)}</span>`; return; }
+  $("decisionOutcome").innerHTML = `Recorded <b>${data.human_decision}</b>${data.human_override ? " <i>(override)</i>" : ""} · matter <b>${data.matter_ref}</b>`;
+};
+
+// ── Chat ────────────────────────────────────────────────────────────────────
+let chatHistory = [];
+let chatAccumulated = "";
+let chatBooted = false;
+
+function appendMessage(role, content) {
+  const time = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  const wrap = document.createElement("div");
+  if (role === "assistant") {
+    wrap.className = "flex gap-2 max-w-[85%]";
+    wrap.innerHTML = `
+      <div class="w-7 h-7 rounded-full bg-surface-high flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-[14px]">smart_toy</span>
+      </div>
+      <div class="bg-surface-low border border-outline rounded-lg p-3">
+        <p class="text-[13px]">${esc(content).replace(/\n/g,"<br>")}</p>
+        <span class="block mt-1 text-[10px] text-ink-muted">${esc(time)}</span>
+      </div>`;
+  } else {
+    wrap.className = "flex gap-2 flex-row-reverse max-w-[85%] ml-auto";
+    wrap.innerHTML = `
+      <div class="bg-primary text-on-primary rounded-lg p-3">
+        <p class="text-[13px]">${esc(content).replace(/\n/g,"<br>")}</p>
+        <span class="block mt-1 text-[10px] opacity-70 text-right">${esc(time)}</span>
+      </div>`;
+  }
+  $("chatMessages").appendChild(wrap);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+}
+
+async function chatStep(history) {
+  $("chatSendBtn").disabled = true;
+  try {
+    const r = await fetch(`${API}/chat`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({history}),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.statusText);
+    chatAccumulated = data.accumulated_transcript || "";
+    $("chatReadyBar").classList.toggle("hidden", !data.ready_to_screen);
+    appendMessage("assistant", data.assistant_message);
+    chatHistory.push({role: "assistant", content: data.assistant_message});
+  } catch (e) {
+    appendMessage("assistant", `(error) ${e.message}`);
+  } finally {
+    $("chatSendBtn").disabled = false;
+    $("chatInput").focus();
+  }
+}
+
+async function bootChat() {
+  if (chatBooted) return;
+  chatBooted = true;
+  await chatStep([]);
+}
+
+$("chatSendBtn").addEventListener("click", sendChat);
+$("chatInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+});
+async function sendChat() {
+  const text = $("chatInput").value.trim();
+  if (!text) return;
+  $("chatInput").value = "";
+  appendMessage("user", text);
+  chatHistory.push({role:"user", content:text});
+  await chatStep(chatHistory);
+}
+$("chatResetBtn").addEventListener("click", () => {
+  chatHistory = []; chatAccumulated = ""; chatBooted = false;
+  $("chatMessages").innerHTML = ""; $("chatReadyBar").classList.add("hidden");
+  bootChat();
+});
+$("chatScreenBtn").addEventListener("click", async () => {
+  if (!chatAccumulated) return;
+  switchTab("transcript");
+  await screen(chatAccumulated);
+});
+
+// ── Dashboard ───────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const r = await fetch(`${API}/reconcile`);
+    const data = await r.json();
+    $("kpiTotal").textContent = data.n_total.toLocaleString();
+    $("kpiAccepted").textContent = data.n_accepted.toLocaleString();
+    $("kpiWithOutcome").textContent = data.n_with_outcome.toLocaleString();
+
+    const errs = (data.cohorts || []).filter(c => c.prediction_error != null);
+    if (errs.length) {
+      const mean = errs.reduce((s,c) => s + c.prediction_error, 0) / errs.length;
+      $("kpiMeanErr").textContent = fmt$(mean);
+    } else {
+      $("kpiMeanErr").textContent = "—";
+    }
+    $("dashSub").textContent = `${data.n_accepted.toLocaleString()} accepted · ${data.n_with_outcome.toLocaleString()} with realized outcomes`;
+
+    const losses = (data.cohorts || []).filter(c => c.flag_loss_making)
+      .sort((a,b) => (a.profit_rate || 1) - (b.profit_rate || 1));
+    $("lossCount").textContent = `${losses.length} flagged · ${(data.cohorts || []).length} total cohorts`;
+    $("cohortBody").innerHTML = losses.length
+      ? losses.map(c => `
+          <tr class="hover:bg-surface-low">
+            <td class="px-4 py-2 font-semibold">${esc(c.claim_type)}</td>
+            <td class="px-4 py-2">${esc(c.jurisdiction)}</td>
+            <td class="px-4 py-2 text-right">${c.n_accepted} / ${c.n_with_outcome}</td>
+            <td class="px-4 py-2 text-right">${c.win_rate != null ? Math.round(c.win_rate*100)+"%" : "—"}</td>
+            <td class="px-4 py-2 text-right"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-err-bg text-err">${c.profit_rate != null ? Math.round(c.profit_rate*100)+"%" : "—"}</span></td>
+            <td class="px-4 py-2 text-right">${fmt$(c.predicted_mean)}</td>
+            <td class="px-4 py-2 text-right ${(c.realized_mean ?? 0) < 0 ? "text-err font-semibold" : ""}">${fmt$(c.realized_mean)}</td>
+          </tr>`).join("")
+      : `<tr><td colspan="7" class="px-4 py-8 text-center text-ink-muted">No loss-flagged cohorts.</td></tr>`;
+
+    const recent = (data.overrides || []).slice(-30).reverse();
+    $("overrideList").innerHTML = recent.length
+      ? recent.map(o => `
+          <div class="px-3 py-2 rounded hover:bg-surface-low flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[12px] font-semibold">${esc(o.matter_id || "—")}</p>
+              <p class="text-[11px] text-ink-muted">${esc(o.claim_type || "—")} / ${esc(o.jurisdiction || "—")}</p>
+            </div>
+            <span class="text-[11px] font-semibold whitespace-nowrap">${esc(o.system_recommendation || "—")} → ${esc(o.human_decision || "—")}</span>
+          </div>`).join("")
+      : `<p class="text-[12px] text-ink-muted p-3">No overrides logged yet.</p>`;
+  } catch (e) {
+    $("dashSub").innerHTML = `<span class="text-err">Failed: ${esc(e.message)}</span>`;
+  }
+}
+
+// boot
+route();
+</script>
+</body>
+</html>

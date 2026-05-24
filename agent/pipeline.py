@@ -1,11 +1,16 @@
 """High-level pipeline API.
 
-Two entry points wrap the LangGraph compiled graph:
-  - start_intake(transcript, thread_id)         → runs to human_review pause
-  - resume_with_decision(thread_id, decision)   → resumes through persist/END
+Entry points wrap the LangGraph compiled graph:
+  - start_intake(transcript, thread_id)        → runs to the first pause
+  - resume_with_followup(thread_id, answers)   → resumes a followup interrupt
+  - resume_with_decision(thread_id, decision)  → resumes a human_review interrupt
 
-The graph uses an in-process MemorySaver, so both calls must share the same
-process. Swap MemorySaver for SqliteSaver in graph.py to cross processes.
+The graph can now pause at TWO different interrupts — `followup` (extraction
+loop wants more facts) and `human_review` (attorney must accept/override).
+They're distinguished by the `kind` field on the interrupt payload.
+
+The graph uses an in-process MemorySaver, so all calls for a thread must
+share the same process. Swap to SqliteSaver in graph.py to cross processes.
 """
 from __future__ import annotations
 
@@ -31,27 +36,22 @@ def _config(thread_id: str) -> dict:
     return {"configurable": {"thread_id": thread_id}}
 
 
-def start_intake(transcript: str, thread_id: Optional[str] = None) -> dict:
-    """Run the graph until it pauses at human_review (or completes early
-    on a halt). Returns {thread_id, status, payload, state}.
+def _interpret_result(graph, thread_id: str, result) -> dict:
+    """Map a graph.invoke return value to {thread_id, status, payload, state}.
 
-      status="needs_review"  — graph paused at human_review, call resume_with_decision
-      status="completed"     — graph reached END (only happens if you also
-                                pre-supply a decision, which start_intake doesn't)
+    status is one of:
+      needs_followup — paused at the followup node; resume with answers
+      needs_review   — paused at human_review; resume with decision
+      completed      — graph reached END
     """
-    thread_id = thread_id or str(uuid.uuid4())
-    graph = _graph()
-    initial = CaseState(transcript=transcript)
-
-    result = graph.invoke(initial, config=_config(thread_id))
-    # LangGraph returns the current state at the interrupt boundary; the
-    # interrupt payload is on `result["__interrupt__"]` when paused.
     interrupts = result.get("__interrupt__") if isinstance(result, dict) else None
     if interrupts:
         payload = interrupts[0].value if hasattr(interrupts[0], "value") else interrupts[0]
+        kind = (payload or {}).get("kind") if isinstance(payload, dict) else None
+        status = "needs_followup" if kind == "followup" else "needs_review"
         return {
             "thread_id": thread_id,
-            "status": "needs_review",
+            "status": status,
             "payload": payload,
             "state": _snapshot(graph, thread_id),
         }
@@ -61,6 +61,29 @@ def start_intake(transcript: str, thread_id: Optional[str] = None) -> dict:
         "payload": None,
         "state": _snapshot(graph, thread_id),
     }
+
+
+def start_intake(transcript: str, thread_id: Optional[str] = None) -> dict:
+    """Run the graph until it pauses (followup or human_review) or completes."""
+    thread_id = thread_id or str(uuid.uuid4())
+    graph = _graph()
+    initial = CaseState(transcript=transcript)
+    result = graph.invoke(initial, config=_config(thread_id))
+    return _interpret_result(graph, thread_id, result)
+
+
+def resume_with_followup(thread_id: str, answers: list[str]) -> dict:
+    """Resume a graph paused at the followup node with caller-provided
+    answers. Returns the next interpretation — typically another followup
+    pause, a human_review pause, or completion."""
+    if not isinstance(answers, list) or not all(isinstance(a, str) for a in answers):
+        raise ValueError("answers must be a list[str] aligned with the questions in the interrupt payload.")
+    graph = _graph()
+    result = graph.invoke(
+        Command(resume={"answers": answers}),
+        config=_config(thread_id),
+    )
+    return _interpret_result(graph, thread_id, result)
 
 
 def resume_with_decision(thread_id: str, human_decision: str,
@@ -78,13 +101,9 @@ def resume_with_decision(thread_id: str, human_decision: str,
         }),
         config=_config(thread_id),
     )
-    return {
-        "thread_id": thread_id,
-        "status": "completed",
-        "payload": None,
-        "state": _snapshot(graph, thread_id),
-        "result": result,
-    }
+    out = _interpret_result(graph, thread_id, result)
+    out["result"] = result
+    return out
 
 
 def _snapshot(graph, thread_id: str) -> dict:

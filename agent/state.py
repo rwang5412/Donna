@@ -86,6 +86,10 @@ class CaseState(BaseModel):
     reviewer: Optional[str] = None
     reviewer_notes: Optional[str] = None
 
+    # ── extraction loop ─────────────────────────────────────────────────
+    followup_round: int = 0
+    followup_questions: Optional[list[str]] = None
+
     # ── halt bookkeeping ────────────────────────────────────────────────
     terminal_reason: Optional[str] = None
 
