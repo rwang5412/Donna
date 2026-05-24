@@ -1,0 +1,1122 @@
+[
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "California",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "New York",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "motor_vehicle_collision",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "California",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "New York",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "pedestrian_injury",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "California",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "bicycle_injury",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "California",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "New York",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "slip_and_fall",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "California",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "negligent_security",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "California",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "New York",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "dog_bite",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "California",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1185,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "surgical_error",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "California",
+    "limitation_period_days": 1185,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 1185,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "misdiagnosis",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "California",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1185,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1185,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "birth_injury",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "California",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "defective_product",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "California",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1185,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1275,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 1095,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 1005,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "pharmaceutical_injury",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 1460,
+    "accrual_rule": "discovery_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "California",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "New York",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "wrongful_termination",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "California",
+    "limitation_period_days": 480,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 210,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "New York",
+    "limitation_period_days": 390,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 665,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 480,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 665,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 300,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 480,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 300,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "workplace_discrimination",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 480,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 30
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "California",
+    "limitation_period_days": 1460,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1460,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1275,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1005,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 1460,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 1185,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 1185,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "wage_dispute",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 90
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "California",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "New York",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_collision",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "California",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Texas",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "New York",
+    "limitation_period_days": 1095,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Florida",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Illinois",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Washington",
+    "limitation_period_days": 730,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Arizona",
+    "limitation_period_days": 820,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Nevada",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Colorado",
+    "limitation_period_days": 640,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  },
+  {
+    "claim_type": "fatal_medical_negligence",
+    "jurisdiction": "Oregon",
+    "limitation_period_days": 910,
+    "accrual_rule": "incident_date",
+    "borderline_margin_days": 60
+  }
+]

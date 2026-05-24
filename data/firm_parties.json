@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Meridian Health Systems",
+    "relationship": "current_client"
+  },
+  {
+    "name": "Meridian Hospital",
+    "relationship": "current_client"
+  },
+  {
+    "name": "Brightline Logistics",
+    "relationship": "former_client"
+  },
+  {
+    "name": "Pacific Coast Insurance",
+    "relationship": "current_client"
+  },
+  {
+    "name": "Vance & Holloway",
+    "relationship": "co_counsel"
+  },
+  {
+    "name": "Greenfield Foods Inc",
+    "relationship": "former_adverse_party"
+  },
+  {
+    "name": "Sentinel Property Group",
+    "relationship": "current_client"
+  }
+]

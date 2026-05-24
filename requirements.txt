@@ -1,0 +1,9 @@
+# Core pipeline
+langgraph>=0.2.50
+openai>=1.50.0
+pydantic>=2.7
+python-dotenv>=1.0
+
+# Local RAG conflict store (no API key needed)
+chromadb>=0.5.0
+sentence-transformers>=3.0

@@ -1,0 +1,30 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	extract_facts(extract_facts)
+	conflicts_check(conflicts_check)
+	sol_check(sol_check)
+	retrieve_comparables(retrieve_comparables)
+	score_recommendation(score_recommendation)
+	halt_summary(halt_summary)
+	human_review(human_review)
+	persist(persist)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> extract_facts;
+	conflicts_check -. &nbsp;halt&nbsp; .-> halt_summary;
+	conflicts_check -. &nbsp;sol&nbsp; .-> sol_check;
+	extract_facts --> conflicts_check;
+	halt_summary --> human_review;
+	human_review --> persist;
+	retrieve_comparables --> score_recommendation;
+	score_recommendation --> human_review;
+	sol_check -. &nbsp;halt&nbsp; .-> halt_summary;
+	sol_check -. &nbsp;retrieve&nbsp; .-> retrieve_comparables;
+	persist --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -1,0 +1,12 @@
+.env
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/chroma/
+data/decisions.jsonl
+data/realized.jsonl
+
+# Raw court-record corpus (~1300 files); not read by the agent.
+data/sample_transcripts/[0-9]*/
